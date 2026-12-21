@@ -6,7 +6,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
 
 ## APK pronto
 
-`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.1**.
+`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.2**.
 
 È una build **debug**, firmata con la chiave di debug di Android: va bene per uso personale e test, non per pubblicazione.
 
@@ -19,7 +19,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
    adb install dist/detta-debug.apk
    ```
 
-Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.1.apk
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.2.apk
 
 ### Aggiornamenti in-app
 
@@ -43,14 +43,14 @@ L'app mostra una configurazione in 3 passi:
 ### Come si usa
 
 - **Home**: tieni premuto il microfono e parla, poi rilascia. Un tocco breve avvia e ferma la registrazione. Il risultato viene inserito nel campo attivo, oppure copiato negli appunti.
-- **Bolla flottante**: un pulsante sopra le altre app (trascinabile). Si mostra quando c'è un campo di testo attivo; tocco o pressione prolungata come in Home.
+- **Bolla flottante**: un pulsante sopra le altre app (trascinabile). Compare solo quando tocchi un campo di testo modificabile (serve Accessibilità attiva; senza, o con "Solo con campo di testo attivo" disattivato, resta sempre visibile). Tocco o pressione prolungata come in Home.
 - **Riquadro rapido**: aggiungi "Detta" alle impostazioni rapide di Android per avviare e fermare la dettatura da qualsiasi app.
 - **Cronologia**: le ultime 200 trascrizioni restano sul telefono, con copia ed eliminazione.
 - **Modelli**: scarica, cambia ed elimina i modelli vocali; i download si riprendono da dove si erano fermati.
 - **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni: "Vorrei andare al mare sabato, scusa no domenica." diventa "Vorrei andare al mare domenica.". Riconosce anche "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta" e "anzi" quando corregge una parola o un complemento ("a Roma, anzi a Milano"); lascia stare "anzi" quando rafforza ("Non mi piace, anzi lo odio"). Dalla 0.2.1 gestisce anche i modi in cui i modelli trascrivono male "scusa" ("sabato, Cusa? No, domenica." → "domenica") e la punteggiatura tra le parole ("scusa, no. Domenica." → "domenica").
 - **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback, permessi, aggiornamenti, informazioni, diagnostica.
-- **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore" e "ultima trascrizione" (testo grezzo del modello e testo pulito) con pulsante Copia. Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
-- **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla.
+- **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore", "ultima trascrizione" (testo grezzo del modello e testo pulito) e "stato della bolla" (Accessibilità collegata, campo di testo selezionato, servizio bolla) con pulsante Copia. Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
+- **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla. Dalla 0.2.2 è compatta (onda, testo breve, timer, ✕, ✓) e sta anche sugli schermi stretti (360 dp) e con i caratteri ingranditi: l'ultima icona non viene più tagliata.
 
 ## Modelli disponibili
 
