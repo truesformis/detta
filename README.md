@@ -6,7 +6,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
 
 ## APK pronto
 
-`dist/detta-debug.apk` (circa 49 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.0**.
+`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.1**.
 
 È una build **debug**, firmata con la chiave di debug di Android: va bene per uso personale e test, non per pubblicazione.
 
@@ -19,7 +19,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
    adb install dist/detta-debug.apk
    ```
 
-Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano.
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.1.apk
 
 ### Aggiornamenti in-app
 
@@ -47,8 +47,9 @@ L'app mostra una configurazione in 3 passi:
 - **Riquadro rapido**: aggiungi "Detta" alle impostazioni rapide di Android per avviare e fermare la dettatura da qualsiasi app.
 - **Cronologia**: le ultime 200 trascrizioni restano sul telefono, con copia ed eliminazione.
 - **Modelli**: scarica, cambia ed elimina i modelli vocali; i download si riprendono da dove si erano fermati.
-- **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni: "Vorrei andare al mare sabato, scusa no domenica." diventa "Vorrei andare al mare domenica.". Riconosce anche "no scusa", "scusami", "pardon", "perdona", "mi correggo" e "anzi" quando corregge una parola o un complemento ("a Roma, anzi a Milano"); lascia stare "anzi" quando rafforza ("Non mi piace, anzi lo odio").
-- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback, permessi, aggiornamenti, informazioni.
+- **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni: "Vorrei andare al mare sabato, scusa no domenica." diventa "Vorrei andare al mare domenica.". Riconosce anche "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta" e "anzi" quando corregge una parola o un complemento ("a Roma, anzi a Milano"); lascia stare "anzi" quando rafforza ("Non mi piace, anzi lo odio"). Dalla 0.2.1 gestisce anche i modi in cui i modelli trascrivono male "scusa" ("sabato, Cusa? No, domenica." → "domenica") e la punteggiatura tra le parole ("scusa, no. Domenica." → "domenica").
+- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback, permessi, aggiornamenti, informazioni, diagnostica.
+- **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore" e "ultima trascrizione" (testo grezzo del modello e testo pulito) con pulsante Copia. Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
 - **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla.
 
 ## Modelli disponibili
@@ -106,6 +107,7 @@ app/src/main/java/com/detta/app/
   asr/ModelRepository.kt       Download con ripresa (HTTP Range), installazione, spazio
   asr/SpeechEngine.kt          sherpa-onnx: recognizer, Silero VAD, caricamento modelli
   asr/TextCleaner.kt           Pulizia della trascrizione (riempitivi, ripetizioni, autocorrezioni)
+  util/CrashLog.kt             Diagnostica locale: ultimo errore e ultima trascrizione (grezzo/pulito)
   audio/AudioRecorder.kt       AudioRecord 16 kHz mono -> FloatArray
   service/DictationController.kt          Stato e logica della dettatura (singleton)
   service/RecordingService.kt             FGS microfono
