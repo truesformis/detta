@@ -1,2 +1,133 @@
-# detta
-Detta — dettatura offline per Android, ispirata a Handy. Aggiornamenti in-app tramite GitHub Releases.
+# Detta — dettatura offline per Android
+
+Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto un pulsante, parla, e il testo compare nel campo in cui stai scrivendo. Tutto avviene sul telefono: nessun cloud, nessun account.
+
+> Detta è un progetto indipendente, ispirato a Handy. Non usa il nome, il logo o gli asset di Handy e non è affiliato al progetto Handy.
+
+## APK pronto
+
+`dist/detta-debug.apk` (circa 49 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.0**.
+
+È una build **debug**, firmata con la chiave di debug di Android: va bene per uso personale e test, non per pubblicazione.
+
+### Installare sul telefono (una sola volta)
+
+1. Copia `dist/detta-debug.apk` sul telefono (cavo USB, Google Drive, ecc.).
+2. Aprilo dal telefono e consenti l'installazione da questa origine, se richiesto.
+   In alternativa, con il telefono collegato e il debug USB attivo:
+   ```bash
+   adb install dist/detta-debug.apk
+   ```
+
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano.
+
+### Aggiornamenti in-app
+
+Le versioni sono pubblicate su GitHub Releases: https://github.com/truesformis/detta/releases
+
+- All'avvio (e al massimo ogni 6 ore) Detta controlla `releases/latest` e, se c'è una versione più recente, mostra una notifica e la segnala in **Impostazioni → Aggiornamenti**.
+- Da lì: **Scarica e installa**. L'APK viene scaricato in `files/updates/`, verificato (dimensione e SHA-256) e passato a `PackageInstaller`. Android chiede sempre la conferma dell'utente ("Update").
+- La prima volta Android chiede di consentire "Installa app sconosciute" per Detta; l'app apre la schermata giusta.
+- Gli aggiornamenti mantengono dati e modelli (stessa chiave di firma).
+- Il controllo automatico si può spegnere in Impostazioni → Aggiornamenti.
+- Per pubblicare una nuova versione: aumentare `versionCode`/`versionName` in `app/build.gradle.kts`, compilare, creare una release GitHub con tag `vX.Y.Z` e allegare l'APK (`detta-X.Y.Z.apk`).
+
+### Primo avvio
+
+L'app mostra una configurazione in 3 passi:
+
+1. **Benvenuto**.
+2. **Permessi**: microfono, sovrapposizione (bolla flottante), accessibilità (inserimento del testo) e notifiche. Puoi anche saltarli e concederli dopo: la Home mostra la lista di controllo.
+3. **Modello vocale**: scarica Parakeet V3 (~672 MB, consigliato) oppure Whisper Base (~161 MB). Il download parte da Hugging Face e richiede internet solo la prima volta.
+
+### Come si usa
+
+- **Home**: tieni premuto il microfono e parla, poi rilascia. Un tocco breve avvia e ferma la registrazione. Il risultato viene inserito nel campo attivo, oppure copiato negli appunti.
+- **Bolla flottante**: un pulsante sopra le altre app (trascinabile). Si mostra quando c'è un campo di testo attivo; tocco o pressione prolungata come in Home.
+- **Riquadro rapido**: aggiungi "Detta" alle impostazioni rapide di Android per avviare e fermare la dettatura da qualsiasi app.
+- **Cronologia**: le ultime 200 trascrizioni restano sul telefono, con copia ed eliminazione.
+- **Modelli**: scarica, cambia ed elimina i modelli vocali; i download si riprendono da dove si erano fermati.
+- **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni: "Vorrei andare al mare sabato, scusa no domenica." diventa "Vorrei andare al mare domenica.". Riconosce anche "no scusa", "scusami", "pardon", "perdona", "mi correggo" e "anzi" quando corregge una parola o un complemento ("a Roma, anzi a Milano"); lascia stare "anzi" quando rafforza ("Non mi piace, anzi lo odio").
+- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback, permessi, aggiornamenti, informazioni.
+- **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla.
+
+## Modelli disponibili
+
+| Modello | Dimensioni | Note |
+| --- | --- | --- |
+| Parakeet V3 (NVIDIA) | ~672 MB | Consigliato. Veloce e preciso, 25 lingue europee, lingua rilevata da solo. |
+| Whisper Base (OpenAI) | ~161 MB | Multilingue, lingua automatica o a scelta. |
+| Whisper Tiny (OpenAI) | ~104 MB | Il più leggero. |
+| Whisper Small (OpenAI) | ~375 MB | Il più preciso della selezione, più lento. |
+
+I file sono versioni int8 per sherpa-onnx, scaricate da Hugging Face (`csukuangfj/...`) con revisione e dimensione fissate: il download verifica ogni byte.
+
+## Come funziona
+
+```
+Microfono (16 kHz mono)
+   └─> Silero VAD (opzionale: taglia il silenzio)
+          └─> sherpa-onnx OfflineRecognizer (Parakeet o Whisper, in locale)
+                 └─> testo
+                      ├─> Accessibilità: ACTION_PASTE nel campo attivo (o ACTION_SET_TEXT)
+                      ├─> Cronologia + ultimo risultato in Home
+                      └─> Appunti, se non c'è un campo o il servizio manca
+```
+
+- **Linguaggio**: Kotlin, Views/XML, Material 3, coroutine e `StateFlow`. Nessun framework multipiattaforma.
+- **Motore**: [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 (AAR ufficiale, `app/libs/`), con le sue librerie native `arm64-v8a` (ONNX Runtime + sherpa-onnx).
+- **Servizi in primo piano**: registrazione (`microphone`), bolla e pillola (`specialUse`), download (`dataSync`).
+- **Accessibilità**: `DictationAccessibilityService` rileva il campo modificabile attivo e inserisce il testo; non legge contenuti e non invia dati.
+- **Dati**: solo in memoria locale (`SharedPreferences`, JSON in `filesDir`). Le uniche connessioni di rete sono il download dei modelli (Hugging Face) e il controllo degli aggiornamenti (GitHub Releases); la voce non lascia mai il telefono.
+- **Test**: `app/src/test/java/com/detta/app/asr/TextCleanerTest.kt` (pulizia del testo e confronto versioni), eseguibili con `./gradlew testDebugUnitTest`.
+
+## Compilare
+
+Requisiti:
+
+- JDK 17
+- Android SDK con `platforms;android-35` e `build-tools;35.0.0`
+- `local.properties` con `sdk.dir=/percorso/dell/sdk` (oppure variabile `ANDROID_HOME`)
+
+```bash
+./gradlew assembleDebug
+```
+
+L'APK esce in `app/build/outputs/apk/debug/app-debug.apk`.
+Il wrapper Gradle usa Gradle 8.9; AGP 8.7.3; Kotlin 2.0.21; `minSdk 26`, `targetSdk 35`; solo `arm64-v8a`.
+
+## Struttura del progetto
+
+```
+app/src/main/java/com/detta/app/
+  DettaApp.kt                  Application: canali di notifica, init dei singleton
+  MainActivity.kt              Schede Home / Modelli / Cronologia / Impostazioni + onboarding
+  asr/ModelCatalog.kt          Catalogo modelli (file, URL, dimensioni, revisione)
+  asr/ModelRepository.kt       Download con ripresa (HTTP Range), installazione, spazio
+  asr/SpeechEngine.kt          sherpa-onnx: recognizer, Silero VAD, caricamento modelli
+  asr/TextCleaner.kt           Pulizia della trascrizione (riempitivi, ripetizioni, autocorrezioni)
+  audio/AudioRecorder.kt       AudioRecord 16 kHz mono -> FloatArray
+  service/DictationController.kt          Stato e logica della dettatura (singleton)
+  service/RecordingService.kt             FGS microfono
+  service/FloatingBubbleService.kt        Bolla flottante + pillola di registrazione
+  service/DictationAccessibilityService.kt Inserimento del testo nel campo attivo
+  service/DictationTileService.kt         Riquadro rapido
+  service/ModelDownloadService.kt         FGS download modelli
+  update/UpdateManager.kt                 Controllo release GitHub, download e installazione APK
+  update/UpdateInstallReceiver.kt         Esito della sessione PackageInstaller
+  ui/                          Fragment, adapter, WaveformView
+  util/Ui.kt                   Permessi, appunti, formattazione
+app/src/main/assets/vad/silero_vad.onnx
+app/src/main/res/              Layout, temi chiaro/scuro, font Space Grotesk, icone
+docs/ANALISI-HANDY.md          Studio del sito e del repository Handy
+dist/detta-debug.apk           APK compilato
+```
+
+## Crediti e licenza
+
+- Ispirato a **Handy** di CJ Pais (MIT), https://handy.computer — il marchio Handy non è open source e non viene usato qui.
+- **sherpa-onnx** (Apache-2.0) e **Silero VAD** (MIT).
+- Modelli **Whisper** di OpenAI e **Parakeet** di NVIDIA (licenze dei rispettivi autori).
+- Font **Space Grotesk** (SIL Open Font License).
+
+Vedi `docs/ANALISI-HANDY.md` per lo studio di Handy e la mappa delle scelte fatte.
