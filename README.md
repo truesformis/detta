@@ -6,7 +6,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
 
 ## APK pronto
 
-`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.3**.
+`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.4**.
 
 È una build **debug**, firmata con la chiave di debug di Android: va bene per uso personale e test, non per pubblicazione.
 
@@ -19,7 +19,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
    adb install dist/detta-debug.apk
    ```
 
-Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.3.apk
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.4.apk
 
 ### Aggiornamenti in-app
 
@@ -47,7 +47,7 @@ L'app mostra una configurazione in 3 passi:
 - **Riquadro rapido**: aggiungi "Detta" alle impostazioni rapide di Android per avviare e fermare la dettatura da qualsiasi app.
 - **Cronologia**: le ultime 200 trascrizioni restano sul telefono, con copia ed eliminazione.
 - **Modelli**: scarica, cambia ed elimina i modelli vocali; i download si riprendono da dove si erano fermati.
-- **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni: "Vorrei andare al mare sabato, scusa no domenica." diventa "Vorrei andare al mare domenica.". Riconosce anche "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta" e "anzi" quando corregge una parola o un complemento ("a Roma, anzi a Milano"); lascia stare "anzi" quando rafforza ("Non mi piace, anzi lo odio"). Dalla 0.2.1 gestisce anche i modi in cui i modelli trascrivono male "scusa" ("sabato, Cusa? No, domenica." → "domenica") e la punteggiatura tra le parole ("scusa, no. Domenica." → "domenica").
+- **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni parlate. Dalla 0.2.4 riconosce molte più formule naturali: "sabato, no, domenica", "sabato no domenica", "sabato, aspetta, domenica", "sabato, aspetta un attimo, domenica", "sabato, anzi domenica", "sabato, anzi no scusa domenica", "sabato, anzi no, domenica", "sabato, o meglio domenica", "sabato, meglio domenica", "sabato, intendo domenica", "sabato, mi sono sbagliato, domenica", "sabato, ops, domenica", "sabato, cioè no, domenica", anche tra due frasi ("... sabato. No, domenica.") e con più marcatori di seguito ("scusa, no, aspetta"); riconosce anche "non sabato, ma domenica" (e "bensì", "invece", "piuttosto") e "non a Roma, anzi a Milano". Sistema articoli, preposizioni e genere quando sostituisce ("questo sabato, no, domenica" → "questa domenica"; "il sabato, no, domenica" → "la domenica"; "sabato prossimo, no, domenica" → "domenica prossima"; "dieci euro, anzi venti" → "venti euro") e lascia stare il testo normale ("Cosa fai?", "Non intendo venire", "Non mi piace, anzi lo odio", "Non solo il mare, ma anche la montagna"). Restano riconosciuti "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta", i modi in cui i modelli trascrivono male "scusa" ("Cusa? No", "cosa? no") e la punteggiatura tra le parole ("scusa, no. Domenica.").
 - **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback, permessi, aggiornamenti, informazioni, diagnostica.
 - **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore", "ultima trascrizione" (testo grezzo del modello e testo pulito) e "stato della bolla" (Accessibilità collegata, campo di testo selezionato, servizio bolla) con pulsante Copia. Dalla 0.2.3 "stato della bolla" mostra anche lo stato della dettatura e gli ultimi eventi della bolla (tocchi, cambi di stato, campo di testo). Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
 - **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla. Dalla 0.2.2 è compatta (onda, testo breve, timer, ✕, ✓) e sta anche sugli schermi stretti (360 dp) e con i caratteri ingranditi: l'ultima icona non viene più tagliata. Dalla 0.2.3 ✕ annulla anche durante la trascrizione ("Trascrivo…") e la bolla non resta bloccata.
