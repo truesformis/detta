@@ -8,11 +8,24 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
 
 `dist/detta.apk` (circa 43 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.3.0**.
 
-Dalla 0.3.0 è una build **release** (non debuggable), firmata con una chiave privata propria (`keystore/detta-release.p12`, tenuta solo in locale): va bene per uso personale e riduce i blocchi di Google Play Protect, che segnala più spesso le build di debug firmate con la chiave pubblica di Android.
+Dalla 0.3.0 è una build **release** (non debuggable), firmata con una chiave privata propria (`keystore/detta-release.p12`, tenuta solo in locale): va bene per uso personale, ma non basta a evitare il blocco di Play Protect descritto sotto.
 
 > **Firma cambiata nella 0.3.0**: se hai installato la 0.2.9 o una versione precedente (firmate con la chiave di debug), Android non lascia installare la 0.3.0 sopra. Disinstalla prima Detta: si perdono cronologia, impostazioni e modelli scaricati (da riscaricare). Dalla 0.3.0 in poi gli aggiornamenti in-app funzionano come prima, con la stessa chiave.
 >
-> Play Protect può comunque mostrare un avviso per un'app installata fuori dal Play Store: scegli «Installa comunque». Per attivare l'Accessibilità su Android 13 o successivo può servire prima Impostazioni Android → App → Detta → ⋮ → «Consenti impostazioni con restrizioni».
+> Per attivare l'Accessibilità su Android 13 o successivo può servire prima Impostazioni Android → App → Detta → ⋮ → «Consenti impostazioni con restrizioni».
+
+### Se Play Protect blocca l'installazione
+
+Detta dichiara un servizio di Accessibilità (serve per inserire il testo nel campo attivo). In alcuni Paesi Play Protect blocca all'installazione le app scaricate da browser, app di messaggi o file manager che dichiarano l'Accessibilità: compare «Questa app può richiedere l'accesso a dati sensibili…» con il solo pulsante «Ho capito». Non dipende dalla firma (la build release non lo evita) e non c'è un'impostazione del telefono che lo aggiri. Google indica come unica strada l'[appello Play Protect](https://support.google.com/googleplay/android-developer/contact/protectappeals) per il sviluppatore (nessuna garanzia di esito).
+
+Per installare Detta si può usare `adb`, che non passa da quella verifica e lascia Play Protect attivo:
+
+1. Sul telefono: Impostazioni → Informazioni sul telefono → tocca 7 volte «Numero build»; poi Opzioni sviluppatore → attiva «Debug USB».
+2. Collega il telefono al PC con il cavo e accetta «Consenti debug USB».
+3. Dal PC: `adb install dist/detta.apk`. Se c'è ancora la 0.2.9 o precedenti (firma diversa), prima `adb uninstall com.detta.app`: si perdono cronologia, impostazioni e modelli.
+4. Gli aggiornamenti in-app si installano tramite Android (`PackageInstaller`), senza browser; l'effetto di Play Protect su questo percorso non è stato provato. Se anche l'aggiornamento in-app viene bloccato, ripeti `adb install -r dist/detta.apk`.
+
+In alternativa le installazioni da Google Play (per esempio il canale di test interno) non passano da questo blocco, ma richiedono un account Play Console.
 
 ### Installare sul telefono (una sola volta)
 
