@@ -6,7 +6,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
 
 ## APK pronto
 
-`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.5**.
+`dist/detta-debug.apk` (circa 44 MB, solo `arm64-v8a`, Android 8.0+). La versione corrente è la **0.2.6**.
 
 È una build **debug**, firmata con la chiave di debug di Android: va bene per uso personale e test, non per pubblicazione.
 
@@ -19,7 +19,7 @@ Detta porta su Android l'idea di [Handy](https://handy.computer): tieni premuto 
    adb install dist/detta-debug.apk
    ```
 
-Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.5.apk
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.2.6.apk
 
 ### Aggiornamenti in-app
 
@@ -43,14 +43,14 @@ L'app mostra una configurazione in 3 passi:
 ### Come si usa
 
 - **Home**: dalla 0.2.5 non ha più microfono né campo di prova. Mostra un riquadro con le tue statistiche (parole dettate, dettature, tempo registrato, media parole per dettatura), calcolate dalla cronologia salvata sul telefono, con un collegamento a Cronologia; sotto, la lista di controllo "Per iniziare" per i permessi e il modello. La dettatura si usa dalle altre app, con la bolla o il riquadro rapido.
-- **Bolla flottante**: un pulsante sopra le altre app (trascinabile, tocco o pressione prolungata). Compare solo quando tocchi un campo di testo modificabile (serve Accessibilità attiva; senza, o con "Solo con campo di testo attivo" disattivato, resta sempre visibile). Il testo viene inserito nel campo attivo, oppure copiato negli appunti. Dalla 0.2.5 il colore di bolla e pillola si sceglie in Impostazioni → Bolla e feedback → Colore della bolla (Rosa, Lavanda, Menta, Azzurro, Giallo, Pesca, Corallo, Lime).
+- **Bolla flottante**: un pulsante sopra le altre app (trascinabile, tocco o pressione prolungata). Compare solo quando tocchi un campo di testo modificabile (serve Accessibilità attiva; senza, o con "Solo con campo di testo attivo" disattivato, resta sempre visibile). Il testo viene inserito nel campo attivo, oppure copiato negli appunti. Dalla 0.2.6 è un cerchio antracite semitrasparente da 44 dp con icona chiara (nessun giallo né bordo acceso): dopo 3,5 s senza tocchi si attenua al 45%, torna pieno al tocco e resta pieno durante registrazione e trascrizione. Toccandola si espande in una capsula con indicatore rosso, timer, onda, ✕ annulla e cerchio rosso ■ ferma; a trascrizione riuscita mostra per 1,4 s ✓ verde con "Testo inserito" (o "Copiato negli appunti") e torna bolla. La posizione scelta trascinando viene ricordata; se non è mai stata spostata parte a destra, sopra la tastiera, evitando il campo di testo attivo quando Accessibilità ne conosce i limiti. Dalla 0.2.5 il colore di onda e avanzamento si sceglie in Impostazioni → Bolla e feedback → Colore della bolla (Rosa, Lavanda, Menta, Azzurro, Giallo, Pesca, Corallo, Lime).
 - **Riquadro rapido**: aggiungi "Detta" alle impostazioni rapide di Android per avviare e fermare la dettatura da qualsiasi app.
 - **Cronologia**: le ultime 200 trascrizioni restano sul telefono, con copia ed eliminazione.
 - **Modelli**: scarica, cambia ed elimina i modelli vocali; i download si riprendono da dove si erano fermati.
 - **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni parlate. Dalla 0.2.4 riconosce molte più formule naturali: "sabato, no, domenica", "sabato no domenica", "sabato, aspetta, domenica", "sabato, aspetta un attimo, domenica", "sabato, anzi domenica", "sabato, anzi no scusa domenica", "sabato, anzi no, domenica", "sabato, o meglio domenica", "sabato, meglio domenica", "sabato, intendo domenica", "sabato, mi sono sbagliato, domenica", "sabato, ops, domenica", "sabato, cioè no, domenica", anche tra due frasi ("... sabato. No, domenica.") e con più marcatori di seguito ("scusa, no, aspetta"); riconosce anche "non sabato, ma domenica" (e "bensì", "invece", "piuttosto") e "non a Roma, anzi a Milano". Sistema articoli, preposizioni e genere quando sostituisce ("questo sabato, no, domenica" → "questa domenica"; "il sabato, no, domenica" → "la domenica"; "sabato prossimo, no, domenica" → "domenica prossima"; "dieci euro, anzi venti" → "venti euro") e lascia stare il testo normale ("Cosa fai?", "Non intendo venire", "Non mi piace, anzi lo odio", "Non solo il mare, ma anche la montagna"). Restano riconosciuti "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta", i modi in cui i modelli trascrivono male "scusa" ("Cusa? No", "cosa? no") e la punteggiatura tra le parole ("scusa, no. Domenica.").
-- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback (anche il colore della bolla dalla 0.2.5), permessi, aggiornamenti, informazioni, diagnostica.
+- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), bolla e feedback (anche il colore di onda e avanzamento dalla 0.2.5), permessi, aggiornamenti, informazioni, diagnostica.
 - **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore", "ultima trascrizione" (testo grezzo del modello e testo pulito) e "stato della bolla" (Accessibilità collegata, campo di testo selezionato, servizio bolla) con pulsante Copia. Dalla 0.2.3 "stato della bolla" mostra anche lo stato della dettatura e gli ultimi eventi della bolla (tocchi, cambi di stato, campo di testo). Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
-- **Bolla con la tastiera aperta**: la pillola di registrazione compare in alto, sotto la barra di stato, sopra la tastiera; ✓ ferma e trascrive, ✕ annulla. Dalla 0.2.2 è compatta (onda, testo breve, timer, ✕, ✓) e sta anche sugli schermi stretti (360 dp) e con i caratteri ingranditi: l'ultima icona non viene più tagliata. Dalla 0.2.3 ✕ annulla anche durante la trascrizione ("Trascrivo…") e la bolla non resta bloccata.
+- **Bolla con la tastiera aperta**: dalla 0.2.6 il controllo resta dove si trova la bolla (o in alto a destra, sopra la tastiera, se non è mai stato spostato) e si espande in capsula senza finestre separate in cima allo schermo; ■ ferma e trascrive, ✕ annulla. ✕ annulla anche durante la trascrizione ("Trascrivo…") e la bolla non resta bloccata. Rispetta i margini dello schermo, le system bar e la posizione in orizzontale.
 - **Stabilità del servizio di registrazione** (dalla 0.2.5): risolto il crash `ForegroundServiceDidNotStartInTimeException` che poteva capitare se la registrazione veniva fermata/annullata mentre il servizio stava ancora partendo. Ora il servizio chiama sempre `startForeground()` come prima istruzione e non viene più fermato con `stopService()` dall'esterno; lo stesso schema è stato applicato ai servizi della bolla e dei download.
 
 ## Modelli disponibili
@@ -73,6 +73,7 @@ Microfono (16 kHz mono)
                  └─> testo
                       ├─> Accessibilità: ACTION_PASTE nel campo attivo (o ACTION_SET_TEXT)
                       ├─> Cronologia (+ statistiche in Home)
+                      ├─> Conferma breve nella capsula ("Testo inserito")
                       └─> Appunti, se non c'è un campo o il servizio manca
 ```
 
