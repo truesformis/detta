@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Colori principali dell'app (Impostazioni → Tema), tema scuro.
+        Theme.Detta.Rosa non è ridefinito: eredita il tema scuro predefinito.
+    -->
+
+    <style name="Theme.Detta.Lavanda" parent="Theme.Detta">
+        <item name="dettaAccent">#FFC3B1FF</item>
+        <item name="dettaAccentSoft">#FF403B49</item>
+        <item name="dettaPrimary">#FFC3B1FF</item>
+        <item name="colorPrimary">#FFC3B1FF</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF403B49</item>
+        <item name="colorOnPrimaryContainer">#FFEEE9FF</item>
+        <item name="colorSecondary">#FFC3B1FF</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF403B49</item>
+        <item name="colorOnSecondaryContainer">#FFEEE9FF</item>
+        <item name="colorPrimaryInverse">#FF6F6188</item>
+    </style>
+
+    <style name="Theme.Detta.Menta" parent="Theme.Detta">
+        <item name="dettaAccent">#FF7FE3C4</item>
+        <item name="dettaAccentSoft">#FF32453D</item>
+        <item name="dettaPrimary">#FF7FE3C4</item>
+        <item name="colorPrimary">#FF7FE3C4</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF32453D</item>
+        <item name="colorOnPrimaryContainer">#FFDBF7EF</item>
+        <item name="colorSecondary">#FF7FE3C4</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF32453D</item>
+        <item name="colorOnSecondaryContainer">#FFDBF7EF</item>
+        <item name="colorPrimaryInverse">#FF51776E</item>
+    </style>
+
+    <style name="Theme.Detta.Azzurro" parent="Theme.Detta">
+        <item name="dettaAccent">#FF86C8FF</item>
+        <item name="dettaAccentSoft">#FF344049</item>
+        <item name="dettaPrimary">#FF86C8FF</item>
+        <item name="colorPrimary">#FF86C8FF</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF344049</item>
+        <item name="colorOnPrimaryContainer">#FFDDF0FF</item>
+        <item name="colorSecondary">#FF86C8FF</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF344049</item>
+        <item name="colorOnSecondaryContainer">#FFDDF0FF</item>
+        <item name="colorPrimaryInverse">#FF546B88</item>
+    </style>
+
+    <style name="Theme.Detta.Giallo" parent="Theme.Detta">
+        <item name="dettaAccent">#FFF7D774</item>
+        <item name="dettaAccentSoft">#FF4A432D</item>
+        <item name="dettaPrimary">#FFF7D774</item>
+        <item name="colorPrimary">#FFF7D774</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF4A432D</item>
+        <item name="colorOnPrimaryContainer">#FFFDF4D8</item>
+        <item name="colorSecondary">#FFF7D774</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF4A432D</item>
+        <item name="colorOnSecondaryContainer">#FFFDF4D8</item>
+        <item name="colorPrimaryInverse">#FF87724A</item>
+    </style>
+
+    <style name="Theme.Detta.Pesca" parent="Theme.Detta">
+        <item name="dettaAccent">#FFFFB48F</item>
+        <item name="dettaAccentSoft">#FF4C3C32</item>
+        <item name="dettaPrimary">#FFFFB48F</item>
+        <item name="colorPrimary">#FFFFB48F</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF4C3C32</item>
+        <item name="colorOnPrimaryContainer">#FFFFEAE0</item>
+        <item name="colorSecondary">#FFFFB48F</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF4C3C32</item>
+        <item name="colorOnSecondaryContainer">#FFFFEAE0</item>
+        <item name="colorPrimaryInverse">#FF8A6256</item>
+    </style>
+
+    <style name="Theme.Detta.Corallo" parent="Theme.Detta">
+        <item name="dettaAccent">#FFFF8F8F</item>
+        <item name="dettaAccentSoft">#FF4C3532</item>
+        <item name="dettaPrimary">#FFFF8F8F</item>
+        <item name="colorPrimary">#FFFF8F8F</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF4C3532</item>
+        <item name="colorOnPrimaryContainer">#FFFFE0E0</item>
+        <item name="colorSecondary">#FFFF8F8F</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF4C3532</item>
+        <item name="colorOnSecondaryContainer">#FFFFE0E0</item>
+        <item name="colorPrimaryInverse">#FF8A5156</item>
+    </style>
+
+    <style name="Theme.Detta.Lime" parent="Theme.Detta">
+        <item name="dettaAccent">#FFC4E88A</item>
+        <item name="dettaAccentSoft">#FF404631</item>
+        <item name="dettaPrimary">#FFC4E88A</item>
+        <item name="colorPrimary">#FFC4E88A</item>
+        <item name="colorOnPrimary">#FF2B1F27</item>
+        <item name="colorPrimaryContainer">#FF404631</item>
+        <item name="colorOnPrimaryContainer">#FFEFF9DE</item>
+        <item name="colorSecondary">#FFC4E88A</item>
+        <item name="colorOnSecondary">#FF2B1F27</item>
+        <item name="colorSecondaryContainer">#FF404631</item>
+        <item name="colorOnSecondaryContainer">#FFEFF9DE</item>
+        <item name="colorPrimaryInverse">#FF707954</item>
+    </style>
+</resources>

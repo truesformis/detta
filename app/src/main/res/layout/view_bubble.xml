@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/controlRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:padding="6dp">
+
+    <FrameLayout
+        android:id="@+id/controlSurface"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|start"
+        android:background="@drawable/bg_floating_control"
+        android:clickable="true"
+        android:contentDescription="@string/floating_idle_desc"
+        android:elevation="4dp"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/bubbleIcon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_mic"
+            app:tint="@color/floating_icon" />
+
+        <LinearLayout
+            android:id="@+id/bubbleContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/recDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_dot"
+                android:backgroundTint="@color/floating_rec" />
+
+            <TextView
+                android:id="@+id/bubbleTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:minWidth="34dp"
+                android:text="0:00"
+                android:textColor="@color/floating_icon"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <com.detta.app.ui.WaveformView
+                android:id="@+id/bubbleWaveform"
+                android:layout_width="42dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp" />
+
+            <ProgressBar
+                android:id="@+id/bubbleProgress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:indeterminateTint="@color/floating_icon"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/doneIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/floating_done" />
+
+            <TextView
+                android:id="@+id/bubbleLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/floating_icon"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/bubbleCancel"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/floating_cancel_desc"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_close"
+                app:tint="@color/floating_icon_muted" />
+
+            <ImageButton
+                android:id="@+id/bubbleStop"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_floating_stop"
+                android:contentDescription="@string/floating_stop_desc"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_stop"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

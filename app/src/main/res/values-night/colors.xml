@@ -1,0 +1,71 @@
+<resources>
+    <!-- Palette semantica (tema scuro) -->
+    <color name="bg">#121110</color>
+    <color name="surface">#1F1E1B</color>
+    <color name="surface_alt">#2A2925</color>
+    <color name="ink">#F5F2ED</color>
+    <color name="ink_muted">#B4AFA6</color>
+    <color name="line">#38362F</color>
+    <color name="accent">#F7A8CC</color>
+    <color name="accent_soft">#4A3040</color>
+    <color name="on_accent">#2B1F27</color>
+    <color name="primary">#F7A8CC</color>
+    <color name="on_primary">#3A1E2D</color>
+    <color name="primary_soft">#2E2A30</color>
+    <color name="record">#F58CB6</color>
+    <color name="record_soft">#5B2C42</color>
+    <color name="success">#86C9A4</color>
+    <color name="success_soft">#21382C</color>
+    <color name="warning">#FBBF24</color>
+    <color name="warning_soft">#3F3120</color>
+    <color name="error">#F87171</color>
+    <color name="error_soft">#44201E</color>
+
+    <!-- Controllo flottante (antracite semitrasparente, stile One UI) -->
+    <color name="floating_surface">#E63A3E45</color>
+    <color name="floating_stroke">#1FFFFFFF</color>
+    <color name="floating_icon">#F5F6F8</color>
+    <color name="floating_icon_muted">#99FFFFFF</color>
+    <color name="floating_rec">#FF7575</color>
+    <color name="floating_stop">#F56065</color>
+    <color name="floating_done">#8FE8B6</color>
+    <color name="floating_done_text">#E4F8EC</color>
+
+    <!-- Material 3 (tema scuro) -->
+    <color name="md_theme_primary">#F7A8CC</color>
+    <color name="md_theme_onPrimary">#3A1E2D</color>
+    <color name="md_theme_primaryContainer">#533243</color>
+    <color name="md_theme_onPrimaryContainer">#FDE3F0</color>
+    <color name="md_theme_secondary">#D6A6BE</color>
+    <color name="md_theme_onSecondary">#3F2233</color>
+    <color name="md_theme_secondaryContainer">#4A3040</color>
+    <color name="md_theme_onSecondaryContainer">#FADCEB</color>
+    <color name="md_theme_tertiary">#C4D39B</color>
+    <color name="md_theme_onTertiary">#2C3517</color>
+    <color name="md_theme_tertiaryContainer">#3F4A26</color>
+    <color name="md_theme_onTertiaryContainer">#E1EDC4</color>
+    <color name="md_theme_error">#F2B8B5</color>
+    <color name="md_theme_onError">#601410</color>
+    <color name="md_theme_errorContainer">#8C1D18</color>
+    <color name="md_theme_onErrorContainer">#F9DEDC</color>
+    <color name="md_theme_background">#121110</color>
+    <color name="md_theme_onBackground">#F5F2ED</color>
+    <color name="md_theme_surface">#1F1E1B</color>
+    <color name="md_theme_onSurface">#F5F2ED</color>
+    <color name="md_theme_surfaceVariant">#2A2925</color>
+    <color name="md_theme_onSurfaceVariant">#B4AFA6</color>
+    <color name="md_theme_outline">#5C584F</color>
+    <color name="md_theme_outlineVariant">#38362F</color>
+    <color name="md_theme_surfaceContainerLowest">#121110</color>
+    <color name="md_theme_surfaceContainerLow">#191816</color>
+    <color name="md_theme_surfaceContainer">#1D1C19</color>
+    <color name="md_theme_surfaceContainerHigh">#262521</color>
+    <color name="md_theme_surfaceContainerHighest">#302E2A</color>
+    <color name="md_theme_surfaceDim">#121110</color>
+    <color name="md_theme_surfaceBright">#3A3833</color>
+    <color name="md_theme_scrim">#000000</color>
+    <color name="md_theme_inverseSurface">#F5F2ED</color>
+    <color name="md_theme_inverseOnSurface">#302E2A</color>
+    <color name="md_theme_inversePrimary">#8F4C6C</color>
+    <color name="md_theme_surfaceTint">#F7A8CC</color>
+</resources>

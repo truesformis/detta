@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Colori principali dell'app (Impostazioni → Tema), tema chiaro.
+        Rosa è il tema predefinito (Theme.Detta): qui basta il parent.
+        Per ogni altra tinta cambiano accento, tinte soft e i colori Material collegati.
+    -->
+
+    <style name="Theme.Detta.Rosa" parent="Theme.Detta" />
+
+    <style name="Theme.Detta.Lavanda" parent="Theme.Detta">
+        <item name="dettaAccent">#FFC3B1FF</item>
+        <item name="dettaAccentSoft">#FFEEE9FF</item>
+        <item name="colorPrimaryContainer">#FFEEE9FF</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF6F6188</item>
+        <item name="colorSecondaryContainer">#FFEEE9FF</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FFC3B1FF</item>
+    </style>
+
+    <style name="Theme.Detta.Menta" parent="Theme.Detta">
+        <item name="dettaAccent">#FF7FE3C4</item>
+        <item name="dettaAccentSoft">#FFDBF7EF</item>
+        <item name="colorPrimaryContainer">#FFDBF7EF</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF51776E</item>
+        <item name="colorSecondaryContainer">#FFDBF7EF</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FF7FE3C4</item>
+    </style>
+
+    <style name="Theme.Detta.Azzurro" parent="Theme.Detta">
+        <item name="dettaAccent">#FF86C8FF</item>
+        <item name="dettaAccentSoft">#FFDDF0FF</item>
+        <item name="colorPrimaryContainer">#FFDDF0FF</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF546B88</item>
+        <item name="colorSecondaryContainer">#FFDDF0FF</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FF86C8FF</item>
+    </style>
+
+    <style name="Theme.Detta.Giallo" parent="Theme.Detta">
+        <item name="dettaAccent">#FFF7D774</item>
+        <item name="dettaAccentSoft">#FFFDF4D8</item>
+        <item name="colorPrimaryContainer">#FFFDF4D8</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF87724A</item>
+        <item name="colorSecondaryContainer">#FFFDF4D8</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FFF7D774</item>
+    </style>
+
+    <style name="Theme.Detta.Pesca" parent="Theme.Detta">
+        <item name="dettaAccent">#FFFFB48F</item>
+        <item name="dettaAccentSoft">#FFFFEAE0</item>
+        <item name="colorPrimaryContainer">#FFFFEAE0</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF8A6256</item>
+        <item name="colorSecondaryContainer">#FFFFEAE0</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FFFFB48F</item>
+    </style>
+
+    <style name="Theme.Detta.Corallo" parent="Theme.Detta">
+        <item name="dettaAccent">#FFFF8F8F</item>
+        <item name="dettaAccentSoft">#FFFFE0E0</item>
+        <item name="colorPrimaryContainer">#FFFFE0E0</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF8A5156</item>
+        <item name="colorSecondaryContainer">#FFFFE0E0</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FFFF8F8F</item>
+    </style>
+
+    <style name="Theme.Detta.Lime" parent="Theme.Detta">
+        <item name="dettaAccent">#FFC4E88A</item>
+        <item name="dettaAccentSoft">#FFEFF9DE</item>
+        <item name="colorPrimaryContainer">#FFEFF9DE</item>
+        <item name="colorOnPrimaryContainer">#FF2B1F27</item>
+        <item name="colorSecondary">#FF707954</item>
+        <item name="colorSecondaryContainer">#FFEFF9DE</item>
+        <item name="colorOnSecondaryContainer">#FF2B1F27</item>
+        <item name="colorPrimaryInverse">#FFC4E88A</item>
+    </style>
+</resources>

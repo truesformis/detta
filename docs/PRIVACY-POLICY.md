@@ -73,4 +73,4 @@ Se ritieni che l'autore tratti dati personali che ti riguardano, puoi esercitare
 
 ## 8. Modifiche
 
-Le modifiche a questa informativa saranno pubblicate in questa pagina, con la data di aggiornamento in alto. In caso di modifiche importanti l'app lo segnalerà nella schermata informativa.
+Le modifiche a questa informativa saranno pubblicate in questa pagina, con la data di aggiornamento in alto. Le modifiche importanti saranno pubblicate qui prima di diventare effettive.

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Detta</string>
+    <string name="accessibility_service_label">Detta · inserimento testo</string>
+    <string name="accessibility_service_description">Detta usa il servizio di Accessibilità per inserire il testo dettato nel campo attivo (con incolla o, se il campo lo rifiuta, riscrivendo il testo del campo), per sapere quale app e quale campo di testo sono attivi e per mostrare la bolla solo dove serve. I dati restano sul telefono e non vengono inviati.</string>
+    <string name="floating_idle_desc">Detta: tocca o tieni premuto per dettare</string>
+    <string name="floating_recording_desc">Registrazione in corso. Tocca il pulsante rosso per fermare e trascrivere.</string>
+    <string name="floating_transcribing_desc">Trascrizione in corso</string>
+    <string name="floating_cancel_desc">Annulla dettatura</string>
+    <string name="floating_stop_desc">Ferma e trascrivi</string>
+    <string name="floating_transcribing">Trascrivo…</string>
+    <string name="floating_done_inserted">Testo inserito</string>
+    <string name="floating_done_copied">Copiato negli appunti</string>
+</resources>

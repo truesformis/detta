@@ -1,0 +1,79 @@
+<resources>
+    <!-- Palette semantica (tema chiaro) -->
+    <color name="bg">#FAF8F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F1EEE9</color>
+    <color name="ink">#141312</color>
+    <color name="ink_muted">#6E6A63</color>
+    <color name="line">#E6E1D8</color>
+    <color name="accent">#F7A8CC</color>
+    <color name="accent_soft">#FCE3EF</color>
+    <color name="on_accent">#2B1F27</color>
+    <color name="primary">#2B1F27</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_soft">#F6E7EE</color>
+    <color name="record">#E85D96</color>
+    <color name="record_soft">#FBD3E3</color>
+    <color name="success">#2F7D5B</color>
+    <color name="success_soft">#E4F1EA</color>
+    <color name="warning">#A65A08</color>
+    <color name="warning_soft">#FDF0DC</color>
+    <color name="error">#B3261E</color>
+    <color name="error_soft">#FBE9E7</color>
+    <color name="ic_launcher_bg">#2B1F27</color>
+
+    <!-- Controllo flottante (antracite semitrasparente, stile One UI) -->
+    <color name="floating_surface">#E6282B30</color>
+    <color name="floating_stroke">#14FFFFFF</color>
+    <color name="floating_icon">#F5F6F8</color>
+    <color name="floating_icon_muted">#99FFFFFF</color>
+    <color name="floating_rec">#FF6B6B</color>
+    <color name="floating_stop">#F2555A</color>
+    <color name="floating_done">#86E3AE</color>
+    <color name="floating_done_text">#E4F8EC</color>
+
+    <!-- Colori fissi della bolla e della pillola (non cambiano con il tema) -->
+    <color name="bubble_bg">#2B1F27</color>
+    <color name="bubble_ink">#F7A8CC</color>
+    <color name="pill_bg">#2B1F27</color>
+    <color name="pill_ink">#FBFBFB</color>
+    <color name="pill_stroke">#4DF7A8CC</color>
+
+    <!-- Material 3 (tema chiaro) -->
+    <color name="md_theme_primary">#2B1F27</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#F9D7E7</color>
+    <color name="md_theme_onPrimaryContainer">#2B1F27</color>
+    <color name="md_theme_secondary">#8F4C6C</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#FCE3EF</color>
+    <color name="md_theme_onSecondaryContainer">#3A2530</color>
+    <color name="md_theme_tertiary">#53603A</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#DCE8BE</color>
+    <color name="md_theme_onTertiaryContainer">#1A2208</color>
+    <color name="md_theme_error">#B3261E</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#F9DEDC</color>
+    <color name="md_theme_onErrorContainer">#410E0B</color>
+    <color name="md_theme_background">#FAF8F5</color>
+    <color name="md_theme_onBackground">#141312</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_onSurface">#141312</color>
+    <color name="md_theme_surfaceVariant">#F1EEE9</color>
+    <color name="md_theme_onSurfaceVariant">#6E6A63</color>
+    <color name="md_theme_outline">#B8B1A6</color>
+    <color name="md_theme_outlineVariant">#E6E1D8</color>
+    <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_surfaceContainerLow">#FAF8F5</color>
+    <color name="md_theme_surfaceContainer">#F5F2ED</color>
+    <color name="md_theme_surfaceContainerHigh">#EFEBE5</color>
+    <color name="md_theme_surfaceContainerHighest">#E9E4DD</color>
+    <color name="md_theme_surfaceDim">#DDD8D0</color>
+    <color name="md_theme_surfaceBright">#FFFFFF</color>
+    <color name="md_theme_scrim">#000000</color>
+    <color name="md_theme_inverseSurface">#302E2A</color>
+    <color name="md_theme_inverseOnSurface">#F5F2ED</color>
+    <color name="md_theme_inversePrimary">#F7A8CC</color>
+    <color name="md_theme_surfaceTint">#8F4C6C</color>
+</resources>
