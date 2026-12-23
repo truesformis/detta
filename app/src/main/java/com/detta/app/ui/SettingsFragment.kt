@@ -872,7 +872,13 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), Refreshable {
             isEnabled = enabled
             setOnCheckedChangeListener { _, value -> onChange(value) }
         }
-        row.addView(sw)
+        row.addView(
+            sw,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { marginStart = c.dp(14) },
+        )
         card.addView(row)
     }
 
@@ -917,11 +923,17 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), Refreshable {
             })
         }
         row.addView(col)
+        val valueMaxWidth = minOf(c.dp(160), (c.resources.displayMetrics.widthPixels * 0.42f).toInt())
         row.addView(TextView(c).apply {
             text = value
             textSize = 13f
             gravity = Gravity.END
-            maxWidth = c.dp(160)
+            maxWidth = valueMaxWidth
+            setLineSpacing(0f, 1.15f)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { marginStart = c.dp(12) }
             setTextColor(
                 ContextCompat.getColor(
                     c,
@@ -938,7 +950,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), Refreshable {
             row.addView(ImageView(c).apply {
                 setImageResource(R.drawable.ic_chevron_right)
                 setColorFilter(ContextCompat.getColor(c, R.color.ink_muted))
-                layoutParams = LinearLayout.LayoutParams(c.dp(18), c.dp(18)).apply { marginStart = c.dp(4) }
+                layoutParams = LinearLayout.LayoutParams(c.dp(18), c.dp(18)).apply { marginStart = c.dp(6) }
             })
         }
         card.addView(row)
