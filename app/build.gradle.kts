@@ -18,8 +18,8 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.4.0"
+        versionCode = 15
+        versionName = "0.4.1"
 
         // Tutti i telefoni Android recenti sono arm64-v8a.
         ndk {

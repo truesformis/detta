@@ -543,9 +543,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), Refreshable {
     }
 
     private fun versionName(c: Context): String = try {
-        c.packageManager.getPackageInfo(c.packageName, 0).versionName ?: "0.4.0"
+        c.packageManager.getPackageInfo(c.packageName, 0).versionName ?: "0.4.1"
     } catch (_: Exception) {
-        "0.4.0"
+        "0.4.1"
     }
 
     private fun activationLabel(mode: String): String = when (mode) {

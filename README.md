@@ -8,7 +8,7 @@ Licenza [MIT](LICENSE) · [Privacy policy](docs/PRIVACY-POLICY.md) · [Licenze d
 
 ## Versioni e canali
 
-La versione corrente è la **0.4.0** (versionCode 14, Android 8.0+, solo `arm64-v8a`, `targetSdk 36`). Ci sono due varianti con pacchetti diversi, che possono convivere sullo stesso telefono:
+La versione corrente è la **0.4.1** (versionCode 15, Android 8.0+, solo `arm64-v8a`, `targetSdk 36`). Ci sono due varianti con pacchetti diversi, che possono convivere sullo stesso telefono:
 
 | Canale | File | Package | Aggiornamenti | Note |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Per installare Detta si può usare `adb`, che non passa da quella verifica e las
 3. Dal PC: `adb install dist/detta.apk`. Se c'è ancora la 0.2.9 o precedenti (firma diversa), prima `adb uninstall com.detta.app`: si perdono cronologia, impostazioni e modelli.
 4. Gli aggiornamenti in-app si installano tramite Android (`PackageInstaller`), senza browser; l'effetto di Play Protect su questo percorso non è stato provato. Se anche l'aggiornamento in-app viene bloccato, ripeti `adb install -r dist/detta.apk`.
 
-La 0.4.0 non cambia questo comportamento: aggiunge l'avviso di consenso esplicito per l'Accessibilità (richiesto da Google Play) e la verifica SHA-256 di modelli e aggiornamenti. Il blocco riguarda le installazioni da browser del canale GitHub; la variante Play si installa da Google Play.
+La 0.4.0 non cambia questo comportamento: aggiunge l'avviso di consenso esplicito per l'Accessibilità (richiesto da Google Play) e la verifica SHA-256 di modelli e aggiornamenti. La 0.4.1 corregge solo la spaziatura nelle Impostazioni. Il blocco riguarda le installazioni da browser del canale GitHub; la variante Play si installa da Google Play.
 
 In alternativa le installazioni da Google Play (per esempio il canale di test interno) non passano da questo blocco, ma richiedono un account Play Console.
 
@@ -47,7 +47,7 @@ In alternativa le installazioni da Google Play (per esempio il canale di test in
 
 Per provare la variante Play sullo stesso telefono: `adb install dist/detta-play.apk` (package `com.detta.app.play`).
 
-Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.4.0.apk
+Dalla 0.2.0 gli aggiornamenti successivi arrivano direttamente nell'app (vedi sotto): non serve più trasferire l'APK a mano. Link diretto all'ultima versione: https://github.com/truesformis/detta/releases/latest/download/detta-0.4.1.apk
 
 ### Aggiornamenti in-app (solo variante GitHub)
 
@@ -82,7 +82,7 @@ L'app mostra una configurazione in 3 passi:
 - **Dizionario personale** (dalla 0.3.0, Impostazioni → Dettatura → Dizionario personale): aggiungi nomi e parole (per esempio «Marco», «GitHub»). La pulizia del testo e la punteggiatura vocale non li cambiano e li scrivono come li hai inseriti.
 - **Pulizia del testo** (attiva di default, Impostazioni → Dettatura): toglie riempitivi ("ehm", "em", "uhm", "cioè", "praticamente"), ripetizioni da balbettio e risolve le autocorrezioni parlate. Dalla 0.2.4 riconosce molte più formule naturali: "sabato, no, domenica", "sabato no domenica", "sabato, aspetta, domenica", "sabato, aspetta un attimo, domenica", "sabato, anzi domenica", "sabato, anzi no scusa domenica", "sabato, anzi no, domenica", "sabato, o meglio domenica", "sabato, meglio domenica", "sabato, intendo domenica", "sabato, mi sono sbagliato, domenica", "sabato, ops, domenica", "sabato, cioè no, domenica", anche tra due frasi ("... sabato. No, domenica.") e con più marcatori di seguito ("scusa, no, aspetta"); riconosce anche "non sabato, ma domenica" (e "bensì", "invece", "piuttosto") e "non a Roma, anzi a Milano". Sistema articoli, preposizioni e genere quando sostituisce ("questo sabato, no, domenica" → "questa domenica"; "il sabato, no, domenica" → "la domenica"; "sabato prossimo, no, domenica" → "domenica prossima"; "dieci euro, anzi venti" → "venti euro") e lascia stare il testo normale ("Cosa fai?", "Non intendo venire", "Non mi piace, anzi lo odio", "Non solo il mare, ma anche la montagna"). Restano riconosciuti "no scusa", "scusami", "scusi", "pardon", "perdona", "mi correggo", "intendevo", "volevo dire", "no aspetta", i modi in cui i modelli trascrivono male "scusa" ("Cusa? No", "cosa? no") e la punteggiatura tra le parole ("scusa, no. Domenica.").
 - **Tema** (dalla 0.2.7, Impostazioni → Tema → Colore dell'app): il colore principale dell'app è rosa di base; si può scegliere tra Rosa, Lavanda, Menta, Azzurro, Giallo, Pesca, Corallo e Lime. La scelta ricolora logo, chip, badge, bordi di selezione, indicatori, pulsanti tonali, interruttori e link (in tema chiaro e scuro) e viene ricordata. Dalla 0.2.8 la frase "Ispirata a Handy" è stata tolta anche dalla schermata di benvenuto e da Impostazioni → Informazioni; dalla 0.2.9 non compare più nemmeno nel sottotitolo del filtro del silenzio (VAD).
-- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), tema, bolla e feedback, permessi, aggiornamenti (solo variante GitHub), informazioni (privacy policy, licenze e note), diagnostica. Dalla 0.4.0 l'ultima trascrizione si può eliminare anche dal suo dialog.
+- **Impostazioni**: dettatura (modello, lingua, attivazione, pulizia, VAD), tema, bolla e feedback, permessi, aggiornamenti (solo variante GitHub), informazioni (privacy policy, licenze e note), diagnostica. Dalla 0.4.0 l'ultima trascrizione si può eliminare anche dal suo dialog. Dalla 0.4.1 le righe hanno più spazio tra il testo e l'interruttore o il valore a destra, e i valori lunghi non stringono più il titolo.
 - **Diagnostica** (Impostazioni → Informazioni, dalla 0.2.1): "ultimo errore", "ultima trascrizione" (testo grezzo del modello e testo pulito) e "stato della bolla" (Accessibilità collegata, campo di testo selezionato, servizio bolla) con pulsante Copia. Dalla 0.2.3 "stato della bolla" mostra anche lo stato della dettatura e gli ultimi eventi della bolla (tocchi, cambi di stato, campo di testo). Se l'app si chiude in modo imprevisto, al riavvio compare un avviso con "Copia dettagli".
 - **Bolla con la tastiera aperta**: dalla 0.2.6 il controllo resta dove si trova la bolla (o in alto a destra, sopra la tastiera, se non è mai stato spostato) e si espande in capsula senza finestre separate in cima allo schermo; ■ ferma e trascrive, ✕ annulla. ✕ annulla anche durante la trascrizione ("Trascrivo…") e la bolla non resta bloccata. Rispetta i margini dello schermo, le system bar e la posizione in orizzontale.
 - **Stabilità del servizio di registrazione** (dalla 0.2.5): risolto il crash `ForegroundServiceDidNotStartInTimeException` che poteva capitare se la registrazione veniva fermata/annullata mentre il servizio stava ancora partendo. Ora il servizio chiama sempre `startForeground()` come prima istruzione e non viene più fermato con `stopService()` dall'esterno; lo stesso schema è stato applicato ai servizi della bolla e dei download.
